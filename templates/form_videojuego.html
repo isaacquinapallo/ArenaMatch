@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% set modo_edicion = videojuego is not none %}
+{% block title %}{{ 'Editar' if modo_edicion else 'Nuevo' }} videojuego | Arena-Match{% endblock %}
+{% block content %}
+<section class="page-heading">
+    <div><p class="eyebrow">Catálogo</p><h1>{{ 'Editar videojuego' if modo_edicion else 'Registrar videojuego' }}</h1><p>Los campos corresponden a catalogo.Videojuego en SQL Server.</p></div>
+</section>
+
+<form class="form-card" method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="form-grid">
+        <div class="field full">
+            <label for="nombre">Nombre del videojuego</label>
+            <input id="nombre" name="nombre" maxlength="80" required value="{{ videojuego.nombre if videojuego and videojuego.nombre is defined else (videojuego.NombreVideojuego if videojuego else '') }}">
+            {% if errores.get('nombre') %}<span class="field-error">{{ errores.nombre }}</span>{% endif %}
+        </div>
+        <div class="field full">
+            <label for="desarrollador">Desarrollador</label>
+            <input id="desarrollador" name="desarrollador" maxlength="80" required value="{{ videojuego.desarrollador if videojuego and videojuego.desarrollador is defined else (videojuego.Desarrollador if videojuego else '') }}">
+            {% if errores.get('desarrollador') %}<span class="field-error">{{ errores.desarrollador }}</span>{% endif %}
+        </div>
+        <div class="field">
+            <label for="titulares">Jugadores titulares</label>
+            <input id="titulares" name="titulares" type="number" min="1" required value="{{ videojuego.titulares if videojuego and videojuego.titulares is defined else (videojuego.NumTitulares if videojuego else 5) }}">
+            {% if errores.get('titulares') %}<span class="field-error">{{ errores.titulares }}</span>{% endif %}
+        </div>
+        <div class="field">
+            <label for="suplentes">Máximo de suplentes</label>
+            <input id="suplentes" name="suplentes" type="number" min="0" required value="{{ videojuego.suplentes if videojuego and videojuego.suplentes is defined else (videojuego.MaxSuplentes if videojuego else 2) }}">
+            {% if errores.get('suplentes') %}<span class="field-error">{{ errores.suplentes }}</span>{% endif %}
+        </div>
+        {% if modo_edicion %}
+        <div class="field full">
+            <label class="checkbox-label">
+                <input type="checkbox" name="activo" {% if videojuego.activo is defined %}{% if videojuego.activo %}checked{% endif %}{% elif videojuego.Activo %}checked{% endif %}>
+                Videojuego activo
+            </label>
+            <span class="hint">Desmarcar equivale a una baja lógica; volver a marcarlo lo reactiva.</span>
+        </div>
+        {% endif %}
+    </div>
+    <div class="form-actions">
+        <button class="button primary" type="submit">Guardar videojuego</button>
+        <a class="button secondary" href="{{ url_for('listar_videojuegos') }}">Cancelar</a>
+    </div>
+</form>
+{% endblock %}

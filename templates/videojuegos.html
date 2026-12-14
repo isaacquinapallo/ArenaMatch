@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Videojuegos | Arena-Match{% endblock %}
+{% block content %}
+<section class="page-heading">
+    <div><p class="eyebrow">Catálogo</p><h1>Videojuegos</h1><p>Administra los juegos habilitados para equipos y torneos.</p></div>
+    <a class="button primary" href="{{ url_for('crear_videojuego') }}">＋ Nuevo videojuego</a>
+</section>
+
+<form class="search-form" method="get" action="{{ url_for('listar_videojuegos') }}">
+    <label class="sr-only" for="q">Buscar videojuego o desarrollador</label>
+    <input id="q" name="q" type="search" value="{{ busqueda }}" placeholder="Buscar por nombre o desarrollador">
+    <button class="button secondary" type="submit">Buscar</button>
+    {% if busqueda %}<a class="text-link" href="{{ url_for('listar_videojuegos') }}">Limpiar</a>{% endif %}
+</form>
+
+{% if videojuegos %}
+<div class="table-wrap">
+    <table>
+        <thead><tr><th>Videojuego</th><th>Desarrollador</th><th>Plantilla</th><th>Estado</th><th>Acciones</th></tr></thead>
+        <tbody>
+        {% for juego in videojuegos %}
+            <tr>
+                <td><strong>{{ juego.NombreVideojuego }}</strong></td>
+                <td>{{ juego.Desarrollador }}</td>
+                <td>{{ juego.NumTitulares }} titulares · {{ juego.MaxSuplentes }} suplentes</td>
+                <td><span class="badge {{ 'active' if juego.Activo else 'inactive' }}">{{ 'Activo' if juego.Activo else 'Inactivo' }}</span></td>
+                <td class="actions">
+                    <a class="button small secondary" href="{{ url_for('editar_videojuego', videojuego_id=juego.IdVideojuego) }}">Editar</a>
+                    {% if juego.Activo %}
+                    <form method="post" action="{{ url_for('eliminar_videojuego', videojuego_id=juego.IdVideojuego) }}" onsubmit="return confirm('¿Desactivar este videojuego? El registro histórico se conservará.');">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <button class="button small danger" type="submit">Desactivar</button>
+                    </form>
+                    {% endif %}
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+    <p class="empty-state">No se encontraron videojuegos. Puedes registrar el primero con “Nuevo videojuego”.</p>
+{% endif %}
+<p class="hint">Eliminar es una baja lógica: los videojuegos relacionados con equipos o torneos no se borran físicamente.</p>
+{% endblock %}

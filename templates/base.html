@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Arena-Match{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="{{ url_for('inicio') }}">ARENA<span>-MATCH</span></a>
+        <nav aria-label="Navegación principal">
+            <a href="{{ url_for('inicio') }}">Panel</a>
+            <a href="{{ url_for('listar_videojuegos') }}">Videojuegos</a>
+        </nav>
+    </header>
+    <main class="container">
+        {% with mensajes = get_flashed_messages(with_categories=true) %}
+            {% if mensajes %}
+                <div class="messages" role="status">
+                    {% for categoria, mensaje in mensajes %}
+                        <p class="message {{ categoria }}">{{ mensaje }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+    </main>
+    <footer class="site-footer">Proyecto Integrador · Base de Datos II · Arena-Match</footer>
+</body>
+</html>

@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Panel | Arena-Match{% endblock %}
+{% block content %}
+<section class="hero">
+    <p class="eyebrow">Plataforma de esports</p>
+    <h1>Gestiona torneos y videojuegos</h1>
+    <p>Panel conectado a ArenaMatchDB para consultar la actividad del torneo y administrar su catálogo.</p>
+    <a class="button primary" href="{{ url_for('listar_videojuegos') }}">Administrar videojuegos</a>
+</section>
+
+<section class="section">
+    <div class="section-heading">
+        <div><p class="eyebrow">Seguimiento</p><h2>Torneos recientes</h2></div>
+    </div>
+    {% if torneos %}
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>Torneo</th><th>Videojuego</th><th>Inicio</th><th>Estado</th><th>Inscritos</th></tr></thead>
+            <tbody>
+            {% for torneo in torneos %}
+                <tr>
+                    <td>{{ torneo.NombreTorneo }}</td>
+                    <td>{{ torneo.NombreVideojuego }}</td>
+                    <td>{{ torneo.FechaInicio }}</td>
+                    <td><span class="badge">{{ torneo.EstadoTorneo }}</span></td>
+                    <td>{{ torneo.EquiposConfirmados or 0 }} / {{ torneo.TotalInscripciones or 0 }} confirmados</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+        <p class="empty-state">Todavía no hay torneos registrados en ArenaMatchDB.</p>
+    {% endif %}
+</section>
+
+<section class="section">
+    <div class="section-heading"><div><p class="eyebrow">Competencia</p><h2>Partidas programadas</h2></div></div>
+    {% if partidas %}
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>Torneo / fase</th><th>Enfrentamiento</th><th>Fecha</th><th>Resultado</th></tr></thead>
+            <tbody>
+            {% for partida in partidas %}
+                <tr>
+                    <td>{{ partida.NombreTorneo }}<small>{{ partida.NombreFase }}</small></td>
+                    <td>{{ partida.EquipoLocal }} vs. {{ partida.EquipoVisitante }} <small>{{ partida.Formato }}</small></td>
+                    <td>{{ partida.FechaHoraProgramada }}</td>
+                    <td>{% if partida.ResultadoConfirmado %}{{ partida.PuntajeLocal }} - {{ partida.PuntajeVisitante }}{% else %}<span class="muted">Pendiente</span>{% endif %}</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+        <p class="empty-state">Todavía no hay partidas registradas.</p>
+    {% endif %}
+</section>
+{% endblock %}

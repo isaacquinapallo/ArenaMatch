@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}{{ titulo }} | Arena-Match{% endblock %}
+{% block content %}
+<section class="error-card">
+    <p class="eyebrow">Arena-Match</p>
+    <h1>{{ titulo }}</h1>
+    <p>{{ mensaje }}</p>
+    <a class="button secondary" href="{{ url_for('inicio') }}">Volver al panel</a>
+</section>
+{% endblock %}
